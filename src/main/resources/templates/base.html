@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+  <meta charset="UTF-8">
+  <title>Shrinika Organics</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #6B8E23;     /* top bar + footer green */
+      --secondary-color: #A3C76F;   /* light green */
+      --accent-color: #D4A373;      /* warm brown */
+      --dark-bg: #3C2F2F;           
+      --light-bg: #FFF9F2;          
+      --text-dark: #2A2A2A;         
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Poppins', sans-serif;
+      padding-top: 170px; 
+    }
+
+    /* Top Green Bar */
+    .top-bar {
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1100;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #ffffff !important;
+      padding: 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      position: fixed;
+      top: 35px;
+      width: 100%;
+      z-index: 1090;
+    }
+
+    .navbar-brand img {
+      height: 120px;
+      width: auto;
+    }
+
+    .navbar-light .navbar-nav .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      font-size: 1.05rem;
+      padding: 12px 18px;
+      transition: 0.3s;
+    }
+
+    .navbar-light .navbar-nav .nav-link:hover {
+      color: var(--primary-color) !important;
+      background-color: rgba(107,142,35,0.1);
+    }
+
+    .navbar-light .navbar-nav .nav-link.active {
+      color: #fff !important;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 20px;
+      box-shadow: 0 3px 10px rgba(107,142,35,0.4);
+    }
+
+    .search-form {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #f4f4f4;
+      border-radius: 30px;
+      padding: 4px 10px;
+      margin-left: 20px;
+      width: 220px;
+      transition: 0.3s;
+    }
+
+    .search-form input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 6px 10px;
+      width: 100%;
+    }
+
+    .search-form i {
+      color: var(--primary-color);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-color);  /* SAME GREEN AS TOP BAR */
+      color: #ffffff;
+      padding: 70px 20px 40px;
+      margin-top: 100px;
+    }
+
+    footer h3 {
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    footer h2 {
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer-link {
+      color: #f3f3f3;
+      text-decoration: none;
+      padding: 6px 0;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .footer-link:hover {
+      color: #000000;
+      transform: translateX(4px);
+    }
+
+    .social-icons a {
+      color: #ffffff;
+      font-size: 1.4rem;
+      margin-right: 12px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #000;
+      transform: scale(1.15);
+    }
+
+    footer hr {
+      border: 0.5px solid rgba(255,255,255,0.3);
+      margin: 40px 0;
+    }
+
+    footer p {
+      text-align: center;
+      color: #f4f4f4;
+    }
+
+    /* Floating Buttons */
+    #whatsappBtn, #backToTop {
+      position: fixed;
+      right: 25px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 999;
+      border: none;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    #whatsappBtn {
+      bottom: 90px;
+      background-color: #25d366;
+      width: 55px;
+      height: 55px;
+      font-size: 1.6rem;
+    }
+
+    #backToTop {
+      bottom: 25px;
+      background-color: var(--primary-color);
+      width: 45px;
+      height: 45px;
+      font-size: 1.2rem;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body { padding-top: 150px; }
+      .navbar-brand img { height: 90px; }
+      footer div { text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Top Green Bar -->
+<div class="top-bar">
+  निरोगी ग्राहक समृद्ध शेतकरी
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="/img/web_Logo_05.png" alt="Shrinika Organics Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/products">Menu</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+          <ul class="dropdown-menu">
+            <li th:each="cat : ${categories}">
+              <a class="dropdown-item" th:href="@{'/category/' + ${cat.id}}" th:text="${cat.name}"></a>
+            </li>
+          </ul>
+        </li>
+
+        <form class="search-form" action="/products" method="get">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" name="ch" placeholder="Search dishes...">
+        </form>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <th:block th:if="${user==null}">
+          <li class="nav-item"><a class="nav-link" href="/signin">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+        </th:block>
+
+        <th:block th:if="${user!=null}">
+          <li th:if="${user.role=='ROLE_USER'}" class="nav-item">
+            <a class="nav-link" href="/user/cart">
+              <i class="fa-solid fa-cart-shopping me-1"></i>
+              Cart [ [[${countCart}]] ]
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user me-1"></i> [[${user.name}]]
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li th:if="${user.role=='ROLE_USER'}"><a class="dropdown-item" href="/user/profile">Profile</a></li>
+              <li th:if="${user.role=='ROLE_ADMIN'}"><a class="dropdown-item" href="/admin/profile">Profile</a></li>
+              
+              <li><a class="dropdown-item" href="/logout">Logout</a></li>
+            </ul>
+          </li>
+        </th:block>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<div class="container px-4 px-md-5">
+  <div th:replace="${content}"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 50px;">
+
+    <div style="flex: 1 1 250px;">
+      <h2>Shrinika Organics</h2>
+      <p class="mt-3">
+      Delivering fresh, organic, and wholesome meals straight from our kitchen to your table. 🍱
+We believe in healthy, sustainable food that nourishes both body and soul.
+ <br>
+      Taste the goodness of nature — fresh, tasty, and chemical-free. 🌱
+      </p>
+      <div class="social-icons mt-3">
+        <a href="https://www.facebook.com/share/1AB9c5KqB6/"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/shrinikaorganics?igsh=ajIxODl2dGk2NXZ3"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@shrinikaorganics8659?si=1vEGJWKv8NAbrZb_"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h3>Company</h3>
+      <a th:href="@{/user/about}" class="footer-link">About Us</a>
+      <a th:href="@{/user/contact}" class="footer-link">Contact</a>
+      <a th:href="@{/user/feedback}" class="footer-link">Feedback</a>
+    </div>
+
+    <div>
+      <h3>Legal</h3>
+      <a th:href="@{/user/privacy-policy}" class="footer-link">Privacy Policy</a>
+      <a th:href="@{/user/terms}" class="footer-link">Terms & Conditions</a>
+      <a th:href="@{/user/cookie-policy}" class="footer-link">Cookie Policy</a>
+    </div>
+  </div>
+
+  <hr>
+  <p>© 2025 Shrinika Organics. All Rights Reserved.</p>
+</footer>
+
+<!-- Floating Buttons -->
+<div id="whatsappTooltip">Chat with us on WhatsApp 🍲</div>
+
+<a id="whatsappBtn"
+   href="https://wa.me/919225527650?text=Hello%20Shrinika%20Organics!"
+   target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const topBtn = document.getElementById("backToTop");
+  window.onscroll = () => {
+    topBtn.style.display = (window.scrollY > 300) ? "block" : "none";
+  };
+  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const wpBtn = document.getElementById("whatsappBtn");
+  const wpTip = document.getElementById("whatsappTooltip");
+  wpBtn.addEventListener("mouseenter", () => wpTip.style.display = "block");
+  wpBtn.addEventListener("mouseleave", () => wpTip.style.display = "none");
+</script>
+
+</body>
+</html>

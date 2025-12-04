@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Razorpay Payment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        #loader {
+            display: none;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3399cc;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 text-center">
+    <h3>Complete Your Payment</h3>
+    <div class="card p-4 shadow-sm mx-auto mt-3" style="max-width: 400px;">
+        <p>Amount: ₹<span th:text="${totalOrderPrice}"></span></p>
+        <button id="rzp-button" class="btn btn-primary btn-lg">Pay Now</button>
+        <div id="loader"></div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+    const razorpayKey = /*[[${razorpayKey}]]*/ '';
+    const amountInPaise = Math.round([[${totalOrderPrice}]] * 100);
+    const payButton = document.getElementById('rzp-button');
+    const loader = document.getElementById('loader');
+
+    payButton.onclick = async function(e) {
+        e.preventDefault();
+        payButton.disabled = true;
+        loader.style.display = 'block';
+
+        try {
+            const orderResponse = await fetch('/payment/prepare-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: '[[${user.name}]]',
+                    email: '[[${user.email}]]',
+                    address: '[[${user.address}]]',
+                    contact: '[[${user.contact}]]',
+                    pincode: '[[${user.pincode}]]',
+                    amount: [[${totalOrderPrice}]]
+                })
+            });
+
+            const orderData = await orderResponse.json();
+
+            if(orderData.status !== 'success') {
+                alert(orderData.message || 'Failed to create order');
+                payButton.disabled = false;
+                loader.style.display = 'none';
+                return;
+            }
+
+            const options = {
+                key: razorpayKey,
+                amount: orderData.amount,
+                currency: orderData.currency,
+                name: "Shrinika Organics",
+                description: "Online Payment",
+                order_id: orderData.razorpayOrderId,
+                handler: async function(response) {
+                    try {
+                        const confirmResponse = await fetch('/payment/online/confirm', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                payment_id: response.razorpay_payment_id,
+                                order_id: response.razorpay_order_id,
+                                signature: response.razorpay_signature,
+                                dbOrderId: orderData.dbOrderId,
+                                email: orderData.email
+                            })
+                        });
+
+                        const result = await confirmResponse.json();
+                        if(result.status === 'success') {
+                            window.location.href = '/payment/success?paymentId=' + result.paymentId + '&dbOrderId=' + result.dbOrderId;
+                        } else {
+                            alert(result.message || 'Payment verification failed');
+                            payButton.disabled = false;
+                            loader.style.display = 'none';
+                        }
+                    } catch(err) {
+                        console.error(err);
+                        alert('Error confirming payment');
+                        payButton.disabled = false;
+                        loader.style.display = 'none';
+                    }
+                },
+                modal: {
+                    escape: false,
+                    ondismiss: function() {
+                        payButton.disabled = false;
+                        loader.style.display = 'none';
+                    }
+                },
+                theme: { color: "#3399cc" }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+
+        } catch (err) {
+            console.error(err);
+            alert('Something went wrong while creating order');
+            payButton.disabled = false;
+            loader.style.display = 'none';
+        }
+    };
+/*]]>*/
+</script>
+
+</body>
+</html>

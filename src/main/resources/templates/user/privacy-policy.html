@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section style="margin-top: 20px;">   <!-- 🔥 Reduced from 120px to 20px -->
+  <style>
+    /* 🌿 Global Styles */
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #fff5f0, #ffe9de);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 🍊 Soft Background Orbs */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 195, 160, 0.25);
+      z-index: -1;
+      filter: blur(50px);
+      animation: float 6s ease-in-out infinite alternate;
+    }
+
+    body::before { top: 120px; left: -80px; }
+    body::after { bottom: 150px; right: -60px; }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(30px); }
+    }
+
+    /* 🍪 Section Box */
+    section {
+      max-width: 950px;
+      margin: 20px auto 60px auto; /* 🔥 Reduced top spacing */
+      padding: 60px 50px;
+      background: linear-gradient(145deg, #ffffff, #fff3ee);
+      border-radius: 25px;
+      border: 1px solid #ffd1b3;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      text-align: justify;
+      transition: all 0.4s ease;
+      animation: fadeIn 1s ease;
+    }
+
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(230, 92, 0, 0.15);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🧡 Heading */
+    h2 {
+      color: #e65c00;
+      font-weight: 700;
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    h2::after {
+      content: "";
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff8a00, #ff6600);
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 3px;
+    }
+
+    /* 🛡 Illustration */
+    .terms-illustration img {
+      width: 100px;
+      display: block;
+      margin: 0 auto 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 🍯 Paragraphs */
+    p {
+      color: #4a4a4a;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .terms-details {
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .terms-details h4 {
+      color: #d45a00;
+      font-weight: 600;
+      margin-top: 35px;
+      font-size: 1.3rem;
+    }
+
+    .terms-details ul {
+      list-style: none;
+      padding-left: 25px;
+      margin-top: 10px;
+    }
+
+    .terms-details ul li {
+      padding: 8px 0;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .terms-details ul li::before {
+      content: "•";
+      color: #ff6600;
+      position: absolute;
+      left: -15px;
+      font-weight: bold;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      section {
+        margin: 20px 20px 40px 20px; /* 🔥 Reduced spacing */
+        padding: 35px 25px;
+      }
+      h2 { font-size: 2rem; }
+      p { font-size: 1rem; line-height: 1.7; }
+    }
+  </style>
+
+  <h2>Terms & Conditions</h2>
+
+  <div class="terms-illustration">
+    <img src="https://cdn-icons-png.flaticon.com/512/1250/1250615.png" alt="terms icon">
+  </div>
+
+  <p>
+    Welcome to <strong>Shrinika Organics</strong>. By using our website and services, you agree to comply with these Terms & Conditions.
+    Please read them carefully before placing orders or interacting with our platform.
+  </p>
+
+  <div class="terms-details">
+    
+    <h4>Use of Website</h4>
+    <ul>
+      <li>Users must be at least 18 years old to place an order.</li>
+      <li>All information provided must be accurate and up-to-date.</li>
+      <li>You agree not to misuse the website or engage in illegal activities.</li>
+    </ul>
+
+    <h4>Orders & Payments</h4>
+    <ul>
+      <li>All orders are subject to product availability and confirmation.</li>
+      <li>Payments must be made using authorized payment methods.</li>
+      <li>We reserve the right to cancel or modify orders in exceptional cases.</li>
+    </ul>
+
+    <h4>Intellectual Property</h4>
+    <ul>
+      <li>All content, images, and graphics on the website are owned by Shrinika Organics.</li>
+      <li>Unauthorized use of our content is strictly prohibited.</li>
+    </ul>
+
+    <h4>Liability</h4>
+    <ul>
+      <li>We are not liable for any indirect damages arising from the use of our website.</li>
+      <li>We strive for accuracy but do not guarantee the completeness of information.</li>
+    </ul>
+
+    <h4>Contact Us</h4>
+    <p style="text-align:left;">
+      For any queries regarding these Terms & Conditions, please contact:<br>
+      <strong>Email:</strong> shrinikaorganics@gmail.com<br>
+      <strong>Phone:</strong> +91 9225527650
+    </p>
+
+  </div>
+</section>
+</html>

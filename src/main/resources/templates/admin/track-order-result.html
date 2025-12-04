@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Order Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f7f7f7; }
+        .card { border-radius: 10px; }
+        .header-title { font-weight: 600; font-size: 22px; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+
+    <div class="card shadow p-4">
+
+        <h3 class="header-title mb-4 text-center">Order Tracking Result</h3>
+
+        <!-- If Order Not Found -->
+        <div th:if="${order == null}">
+            <h4 class="text-danger text-center">❌ No Order Found!</h4>
+            <p class="text-center">Please check your Order ID and try again.</p>
+            <div class="text-center">
+                <a href="/admin/track-order" class="btn btn-primary">Back</a>
+            </div>
+        </div>
+
+        <!-- If Order Found -->
+        <div th:if="${order != null}">
+
+            <h5 class="mb-3">Order Details</h5>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Order ID</th>
+                    <td th:text="${order.orderId}"></td>
+                </tr>
+                <tr>
+                    <th>Order Date</th>
+                    <td th:text="${order.orderDate}"></td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td th:text="${order.status}"></td>
+                </tr>
+                <tr>
+                    <th>Payment Type</th>
+                    <td th:text="${order.paymentType}"></td>
+                </tr>
+            </table>
+
+            <h5 class="mt-4 mb-3">Product Details</h5>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Product Name</th>
+                    <td th:text="${order.product.name}"></td>
+                </tr>
+                <tr>
+                    <th>Price</th>
+                    <td>₹ <span th:text="${order.price}"></span></td>
+                </tr>
+                <tr>
+                    <th>Quantity</th>
+                    <td th:text="${order.quantity}"></td>
+                </tr>
+                <tr>
+                    <th>Total Amount</th>
+                    <td>₹ <span th:text="${order.totalAmount}"></span></td>
+                </tr>
+            </table>
+
+            <h5 class="mt-4 mb-3">Customer Details</h5>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Name</th>
+                    <td th:text="${order.user.name}"></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td th:text="${order.user.email}"></td>
+                </tr>
+            </table>
+
+            <h5 class="mt-4 mb-3">Shipping Address</h5>
+
+            <table class="table table-bordered" th:if="${order.orderAddress != null}">
+                <tr>
+                    <th>Full Address</th>
+                    <td>
+                        <span th:text="${order.orderAddress.address}"></span>,
+                        <span th:text="${order.orderAddress.city}"></span>,
+                        <span th:text="${order.orderAddress.state}"></span> -
+                        <span th:text="${order.orderAddress.pincode}"></span>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="mt-4 text-center">
+                <a href="/admin/track-order" class="btn btn-secondary">Go Back</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

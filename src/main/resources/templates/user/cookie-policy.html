@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section>
+  <style>
+    /* 🌿 Orange Theme Background */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff5f0, #ffe9de);
+      color: #4a4a4a;
+      margin: 0;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.8;
+    }
+
+    /* 🍊 Soft Floating Orbs */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 195, 160, 0.25);
+      z-index: -1;
+      filter: blur(50px);
+      animation: float 6s ease-in-out infinite alternate;
+    }
+
+    body::before { top: 120px; left: -80px; }
+    body::after { bottom: 150px; right: -60px; }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(30px); }
+    }
+
+    /* 🧡 Section Box */
+    section {
+      max-width: 950px;
+      margin: 40px auto 60px auto; /* reduced top margin */
+      background: linear-gradient(145deg, #ffffff, #fff3ee);
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ffd1b3;
+      padding: 70px 50px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(230, 92, 0, 0.15);
+    }
+
+    /* 🧡 Heading */
+    h2 {
+      text-align: center;
+      color: #e65c00;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 30px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 110px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff8a00, #ff6600);
+      margin: 10px auto 0;
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(255, 128, 0, 0.3);
+    }
+
+    /* 🍪 Text */
+    p {
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* 📜 Details */
+    .policy-details {
+      text-align: left;
+      margin-top: 40px;
+    }
+
+    .policy-details h4 {
+      color: #d45a00;
+      font-weight: 600;
+      margin-top: 35px;
+      font-size: 1.3rem;
+      border-left: 5px solid #ffb48a;
+      padding-left: 10px;
+    }
+
+    .policy-details ul {
+      list-style: none;
+      padding-left: 25px;
+      margin-top: 10px;
+    }
+
+    .policy-details ul li {
+      padding: 8px 0;
+      position: relative;
+      line-height: 1.6;
+      color: #4a4a4a;
+    }
+
+    .policy-details ul li::before {
+      content: "•";
+      color: #ff6600;
+      position: absolute;
+      left: -20px;
+      font-weight: bold;
+    }
+
+    /* 🍊 Highlight Button */
+    .highlight {
+      background: linear-gradient(90deg, #ff8a00, #ff6600);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 10px;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(255, 102, 0, 0.3);
+      margin-top: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .highlight:hover {
+      background: #ff6600;
+      transform: translateY(-3px);
+    }
+
+    /* 🍪 Cookie Illustration */
+    .cookie-illustration img {
+      width: 120px;
+      display: block;
+      margin: 0 auto 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      section {
+        margin: 60px 20px 60px 20px;
+        padding: 40px 25px;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .cookie-illustration img {
+        margin-bottom: 25px;
+      }
+    }
+  </style>
+
+  <h2>Cookie Policy</h2>
+
+  <div class="cookie-illustration">
+    <img src="https://cdn-icons-png.flaticon.com/512/1047/1047711.png" alt="cookie icon">
+  </div>
+
+  <p>
+    At <strong>Shrinika Organics</strong>, we use cookies to provide a smooth, personalized browsing experience while helping you explore our fresh, organic, and healthy offerings.
+  </p>
+
+  <div class="policy-details">
+    <h4>Why We Use Cookies</h4>
+    <ul>
+      <li>To remember your cart items, preferences, and login sessions.</li>
+      <li>To improve website speed and performance for better service.</li>
+      <li>To offer personalized recommendations for our organic and homemade products.</li>
+    </ul>
+
+    <h4>Managing Your Cookies</h4>
+    <p>
+      You can manage, accept, or decline cookies anytime through your browser settings — your privacy and choice matter to us.
+    </p>
+
+    <div style="text-align:center;">
+      <a th:href="@{/user/privacy-policy}" class="highlight">Read Our Privacy Policy</a>
+    </div>
+  </div>
+</section>
+</html>

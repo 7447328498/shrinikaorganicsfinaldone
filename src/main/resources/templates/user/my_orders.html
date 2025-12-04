@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+</head>
+<body>
+<section>
+    <div class="container mt-5 p-5">
+        <h2 class="text-center mb-4">My Orders</h2>
+
+        <!-- Success Message -->
+        <th:block th:if="${session.succMsg}">
+            <p class="text-success fw-bold text-center">[[${session.succMsg}]]</p>
+            <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+        </th:block>
+
+        <!-- Error Message -->
+        <th:block th:if="${session.errorMsg}">
+            <p class="text-danger fw-bold text-center">[[${session.errorMsg}]]</p>
+            <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+        </th:block>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th>Order Id</th>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Price Details</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="o : ${orders}">
+                    <td th:text="${o.orderId}"></td>
+                    <td th:text="${o.orderDate}"></td>
+                    <td>
+                        <b th:text="${o.product.title}"></b><br>
+                        <small>Category: <span th:text="${o.product.category.title}"></span></small>
+                    </td>
+
+                    <td>
+                        Quantity: <span th:text="${o.quantity}"></span><br>
+                        Price: ₹<span th:text="${o.price}"></span><br>
+                        <b>Total: ₹<span th:text="${o.quantity * o.price}"></span></b>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-info" th:text="${o.status}"></span>
+                    </td>
+
+                    <td>
+                        <a th:if="${o.status != 'CANCELLED'}"
+                           th:href="@{'/user/update-status?id=' + ${o.id} + '&st=6'}"
+                           class="btn btn-sm btn-danger">
+                            Cancel
+                        </a>
+
+                        <a th:if="${o.status == 'CANCELLED'}"
+                           class="btn btn-sm btn-secondary disabled">
+                            Cancelled
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- EMPTY -->
+                <tr th:if="${#lists.isEmpty(orders)}">
+                    <td colspan="6" class="text-center">No orders found</td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

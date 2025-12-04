@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section>
+
+  <style>
+    section {
+      max-width: 950px;
+      margin: 0 auto 90px auto;
+      padding: 55px 45px;
+      background: linear-gradient(135deg, #fff8f4, #ffeae0);
+      border-radius: 25px;
+      border: 1px solid #ffd0b0;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s ease;
+      animation: fadeIn 1s ease-in;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before,
+    section::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      filter: blur(50px);
+      z-index: 0;
+      animation: float 7s ease-in-out infinite alternate;
+    }
+
+    section::before {
+      top: 60px;
+      left: -60px;
+      background: rgba(255, 185, 140, 0.25);
+    }
+
+    section::after {
+      bottom: 150px;
+      right: -80px;
+      background: rgba(255, 136, 80, 0.25);
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(30px); }
+    }
+
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(230, 92, 0, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      color: #e65c00;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2::after {
+      content: "";
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff8a00, #ff6600);
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 3px;
+    }
+
+    h4 {
+      color: #e65c00;
+      font-size: 1.25rem;
+      margin-top: 35px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      z-index: 1;
+      position: relative;
+    }
+
+    p {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #4a4a4a;
+      text-align: justify;
+      margin-bottom: 18px;
+      z-index: 1;
+      position: relative;
+    }
+
+    b {
+      color: #c43e00;
+    }
+
+    a {
+      color: #e65c00;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: #ff7b00;
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-weight: 600;
+      color: #e65c00;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .last-updated {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #777;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        margin: 0 20px 60px 20px;
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 1.9rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+
+  <h2>Terms & Conditions</h2>
+
+  <p>
+    Welcome to <b>Shrinika Organics</b>! By accessing or using our website and services, 
+    you agree to comply with these Terms & Conditions. Please review them carefully before 
+    placing any orders.
+  </p>
+
+  <h4>1. Ordering & Payment</h4>
+  <p>
+    All orders are accepted subject to availability and confirmation. 
+    Prices shown at checkout are final. Payment must be made through secure and approved methods 
+    listed on our platform.
+  </p>
+
+  <h4>2. Pricing & Offers</h4>
+  <p>
+    Prices may vary based on ingredient availability or seasonal changes. 
+    <b>Shrinika Organics</b> reserves the right to modify pricing, discounts, or offers 
+    without prior notice.
+  </p>
+
+  <h4>3. Delivery & Pickup</h4>
+  <p>
+    We strive for prompt and fresh deliveries. However, delays may occur due to traffic, 
+    weather, or other unforeseen factors. Pickup timings are communicated clearly during checkout.
+  </p>
+
+  <h4>4. Refunds & Cancellations</h4>
+  <p>
+    Orders cannot be canceled once preparation begins. Refunds are processed only in cases 
+    of incorrect, missing, or damaged items upon verification. For assistance, contact us at 
+    <a href="mailto:shrinikaorganics@gmail.com">shrinikaorganics@gmail.com</a>.
+  </p>
+
+  <h4>5. User Responsibilities</h4>
+  <p>
+    You agree to provide accurate information and refrain from any fraudulent or abusive 
+    activity. Violations may result in account suspension or legal action.
+  </p>
+
+  <h4>6. Food Allergies & Health Disclaimer</h4>
+  <p>
+    While we maintain high hygiene standards, our products may contain traces of nuts, dairy, 
+    or gluten. Customers are responsible for disclosing any allergies when ordering.
+  </p>
+
+  <h4>7. Intellectual Property</h4>
+  <p>
+    All content, including text, logos, images, and designs, belongs to 
+    <b>Shrinika Organics</b>. Reproduction, distribution, or use without permission 
+    is strictly prohibited.
+  </p>
+
+  <h4>8. Limitation of Liability</h4>
+  <p>
+    We are not liable for damages or losses resulting from misuse or inability to use our 
+    services. Use of this platform is solely at your own risk.
+  </p>
+
+  <h4>9. Governing Law</h4>
+  <p>
+    These terms are governed by the laws of India. Any disputes arising shall be subject to 
+    the jurisdiction of courts located in Maharashtra.
+  </p>
+
+  <h4>10. Changes to Terms</h4>
+  <p>
+    <b>Shrinika Organics</b> may update these Terms & Conditions periodically. 
+    Continued use of our services indicates acceptance of any revisions.
+  </p>
+
+  <h4>11. Contact Us</h4>
+  <p>
+    Have a question or concern? We’re here to help! Reach out to us at 
+    <a href="mailto:shrinikaorganics@gmail.com">shrinikaorganics@gmail.com</a> for 
+    prompt assistance.
+  </p>
+
+  <p class="footer-note">
+    Thank you for trusting <b>Shrinika Organics</b> — where every product is crafted with love, 
+    purity, and care for your health.
+  </p>
+
+  <p class="last-updated">Last updated on: November 1, 2025</p>
+</section>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Details - Shrinika Organics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container">
+        <h1>Shrinika Organics</h1>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/menu}">Menu</a>
+            <a th:href="@{/categories}">Categories</a>
+            <a th:href="@{/cart}">Cart [<span th:text="${#lists.size(cart)}">0</span>]</a>
+            <span th:text="${user.name}">User Name</span>
+            <a th:href="@{/user/profile}">Profile</a>
+            <a th:href="@{/user/user-orders}">My Orders</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Order Details Section -->
+<main class="container mt-5">
+    <h2>Order Details</h2>
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <strong>Order Id:</strong> <span th:text="${order.orderId}">ORD123</span>
+            <span class="float-end"><strong>Status:</strong> <span th:text="${order.status}">IN_PROGRESS</span></span>
+        </div>
+        <div class="card-body">
+            <!-- Product Info -->
+            <h5>Product Details</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td th:text="${order.product.name}">Product Name</td>
+                        <td th:text="${order.product.description}">Product Description</td>
+                        <td th:text="${order.price}">₹0.00</td>
+                        <td th:text="${order.quantity}">1</td>
+                        <td th:text="${order.price.multiply(T(java.math.BigDecimal).valueOf(order.quantity))}">₹0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Shipping Address -->
+            <h5 class="mt-4">Shipping Address</h5>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Full Name</th>
+                        <td th:text="${order.orderAddress.firstName + ' ' + order.orderAddress.lastName}">John Doe</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td th:text="${order.orderAddress.email}">email@example.com</td>
+                    </tr>
+                    <tr>
+                        <th>Mobile Number</th>
+                        <td th:text="${order.orderAddress.mobileNo}">1234567890</td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td th:text="${order.orderAddress.address}">Street, Area</td>
+                    </tr>
+                    <tr>
+                        <th>City</th>
+                        <td th:text="${order.orderAddress.city}">City</td>
+                    </tr>
+                    <tr>
+                        <th>State</th>
+                        <td th:text="${order.orderAddress.state}">State</td>
+                    </tr>
+                    <tr>
+                        <th>Pincode</th>
+                        <td th:text="${order.orderAddress.pincode}">000000</td>
+                    </tr>
+                    <tr>
+                        <th>Payment Type</th>
+                        <td th:text="${order.paymentType}">COD</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer">
+            <a th:href="@{/user/user-orders}" class="btn btn-secondary">Back to Orders</a>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="text-center mt-5">
+    <p>© 2025 Shrinika Organics. All Rights Reserved.</p>
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
